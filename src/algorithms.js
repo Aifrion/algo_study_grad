@@ -183,6 +183,82 @@ export function daysUntilExam(now = new Date()) {
     timeZone: "America/Los_Angeles",
   });
   return Math.ceil(
-    (Date.UTC(2026, 10, 7) - Date.parse(local + "T00:00:00Z")) / 86400000,
+    (Date.UTC(2026, 11, 8) - Date.parse(local + "T00:00:00Z")) / 86400000,
   );
+}
+
+// ── Master Theorem: T(n) = a T(n/b) + O(n^d) ──
+export function masterCase(a, b, d) {
+  const crit = Math.log(a) / Math.log(b);
+  const eps = 1e-9;
+  if (Math.abs(crit - d) < eps) return { case: "balanced", crit, result: d === 0 ? "O(log n)" : `O(n^${fmt(d)} log n)` };
+  if (crit < d) return { case: "top-heavy", crit, result: d === 0 ? "O(1)" : `O(n^${fmt(d)})` };
+  return { case: "bottom-heavy", crit, result: `O(n^${fmt(crit)})` };
+}
+function fmt(x) {
+  const r = Math.round(x);
+  return Math.abs(x - r) < 1e-9 ? String(r) : x.toFixed(2);
+}
+// Work at each level of the recursion tree, relative to the top level (n^d = 1 at level 0).
+export function levelWork(a, b, d, levels = 6) {
+  return Array.from({ length: levels }, (_, i) => ({ level: i, calls: a ** i, ratio: (a / b ** d) ** i }));
+}
+
+// ── Files / Homerooms DP (prep problem 4). items: letters; pairs: [[x, y]]; groups of size k..l ──
+export function filesDP(items, pairs, k, l) {
+  const n = items.length;
+  const pos = Object.fromEntries(items.map((x, i) => [x, i + 1]));
+  const inside = (i, j) => pairs.filter(([x, y]) => Math.min(pos[x], pos[y]) >= i && Math.max(pos[x], pos[y]) <= j).length;
+  const opt = [0];
+  const choice = [null];
+  const rows = [{ j: 0, cands: [], best: 0 }];
+  for (let j = 1; j <= n; j++) {
+    const cands = [];
+    for (let s = 1; s <= l; s++) {
+      if (s < k || s > j || opt[j - s] === -Infinity) { cands.push(null); continue; }
+      const sc = inside(j - s + 1, j);
+      cands.push({ s, prev: opt[j - s], score: sc, total: opt[j - s] + sc, group: items.slice(j - s, j).join("") });
+    }
+    let best = -Infinity, arg = null;
+    cands.forEach((c) => { if (c && c.total > best) { best = c.total; arg = c.s; } });
+    opt.push(best);
+    choice.push(arg);
+    rows.push({ j, cands, best, arg });
+  }
+  const groups = [];
+  let j = n;
+  while (j > 0 && choice[j]) { groups.unshift(items.slice(j - choice[j], j).join("")); j -= choice[j]; }
+  return { rows, answer: opt[n], groups };
+}
+
+// ── Edmonds–Karp with recorded augmentations. edges: [from, to, cap] ──
+export function maxFlowSteps(nodes, edges, s, t) {
+  const cap = {}, adj = Object.fromEntries(nodes.map((v) => [v, new Set()]));
+  const key = (u, v) => u + ">" + v;
+  edges.forEach(([u, v, c]) => { cap[key(u, v)] = (cap[key(u, v)] || 0) + c; cap[key(v, u)] = cap[key(v, u)] || 0; adj[u].add(v); adj[v].add(u); });
+  const flow = Object.fromEntries(edges.map(([u, v]) => [key(u, v), 0]));
+  const steps = [];
+  let total = 0;
+  for (;;) {
+    const prev = { [s]: null }, q = [s];
+    while (q.length && !(t in prev)) {
+      const u = q.shift();
+      for (const v of [...adj[u]].sort()) if (!(v in prev) && cap[key(u, v)] > 0) { prev[v] = u; q.push(v); }
+    }
+    if (!(t in prev)) break;
+    const path = [t];
+    while (prev[path[0]] !== null) path.unshift(prev[path[0]]);
+    let b = Infinity;
+    for (let i = 0; i + 1 < path.length; i++) b = Math.min(b, cap[key(path[i], path[i + 1])]);
+    for (let i = 0; i + 1 < path.length; i++) {
+      const u = path[i], v = path[i + 1];
+      cap[key(u, v)] -= b; cap[key(v, u)] += b;
+      if (key(u, v) in flow) flow[key(u, v)] += b; else flow[key(v, u)] -= b;
+    }
+    total += b;
+    steps.push({ path, bottleneck: b, total, flow: { ...flow } });
+  }
+  const reach = new Set([s]), q = [s];
+  while (q.length) { const u = q.shift(); for (const v of adj[u]) if (!reach.has(v) && cap[key(u, v)] > 0) { reach.add(v); q.push(v); } }
+  return { steps, total, minCut: [...reach] };
 }

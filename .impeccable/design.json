@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T03:27:57+00:00",
+  "title": "Design System: Algorithm Studio",
+  "extensions": {
+    "colorMeta": {
+      "cover": {
+        "role": "primary",
+        "displayName": "Cover Cornflower",
+        "canonical": "oklch(80.1% 0.065 250)",
+        "tonalRamp": [
+          "#050c14",
+          "#182635",
+          "#2f445a",
+          "#476482",
+          "#6885a5",
+          "#90a8c2",
+          "#b9cbdf",
+          "#e4f0fd"
+        ]
+      },
+      "navy": {
+        "role": "primary",
+        "displayName": "Cover Navy",
+        "canonical": "oklch(33.1% 0.104 262)",
+        "tonalRamp": [
+          "#040b1a",
+          "#16243f",
+          "#2c4169",
+          "#446097",
+          "#6382bb",
+          "#8ca6d4",
+          "#b6caed",
+          "#e2efff"
+        ]
+      },
+      "navy-press": {
+        "role": "primary",
+        "displayName": "Pressed Navy",
+        "canonical": "oklch(27.5% 0.088 262)",
+        "tonalRamp": [
+          "#050b17",
+          "#18253b",
+          "#2f4263",
+          "#48618e",
+          "#6883b2",
+          "#8fa6cd",
+          "#b9cae8",
+          "#e4efff"
+        ],
+        "note": "Literal hex in src/styles.css, not a :root custom property."
+      },
+      "cover-light": {
+        "role": "secondary",
+        "displayName": "Pale Cover",
+        "canonical": "oklch(86.4% 0.044 250)",
+        "tonalRamp": [
+          "#070c11",
+          "#1d2630",
+          "#354353",
+          "#506378",
+          "#71859a",
+          "#97a7b9",
+          "#becbd8",
+          "#e7eff8"
+        ]
+      },
+      "cover-deep": {
+        "role": "secondary",
+        "displayName": "Deep Cover",
+        "canonical": "oklch(71.9% 0.081 251)",
+        "tonalRamp": [
+          "#040c16",
+          "#152639",
+          "#2a4460",
+          "#41648a",
+          "#6186ad",
+          "#8ba8c9",
+          "#b5cce5",
+          "#e2f0ff"
+        ]
+      },
+      "numeral": {
+        "role": "secondary",
+        "displayName": "Faded Numeral",
+        "canonical": "oklch(60.9% 0.098 255)",
+        "tonalRamp": [
+          "#030b19",
+          "#13263e",
+          "#274367",
+          "#3d6393",
+          "#5e84b7",
+          "#88a7d1",
+          "#b3cbeb",
+          "#e0f0ff"
+        ]
+      },
+      "navy-2": {
+        "role": "secondary",
+        "displayName": "Second Navy",
+        "canonical": "oklch(42.4% 0.101 263)",
+        "tonalRamp": [
+          "#040b19",
+          "#17243f",
+          "#2d4168",
+          "#456095",
+          "#6582ba",
+          "#8da6d3",
+          "#b7caed",
+          "#e3efff"
+        ]
+      },
+      "opener-ink": {
+        "role": "secondary",
+        "displayName": "Opener Ink",
+        "canonical": "oklch(37.4% 0.088 260)",
+        "tonalRamp": [
+          "#050b17",
+          "#17253b",
+          "#2e4263",
+          "#46628f",
+          "#6683b2",
+          "#8ea6cd",
+          "#b8cae8",
+          "#e3efff"
+        ],
+        "note": "Literal hex in src/styles.css, not a :root custom property."
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Grader Red",
+        "canonical": "oklch(52.7% 0.187 29)",
+        "tonalRamp": [
+          "#1f0000",
+          "#4a0704",
+          "#791811",
+          "#ad2a20",
+          "#d45143",
+          "#ed8274",
+          "#ffb1a5",
+          "#ffe0d7"
+        ]
+      },
+      "red-margin": {
+        "role": "tertiary",
+        "displayName": "Margin Red",
+        "canonical": "oklch(75.8% 0.090 23)",
+        "tonalRamp": [
+          "#160606",
+          "#391b1a",
+          "#603432",
+          "#8a4e4b",
+          "#ae6f6c",
+          "#ca9692",
+          "#e6bebb",
+          "#ffe7e5"
+        ]
+      },
+      "red-wash": {
+        "role": "tertiary",
+        "displayName": "Red Wash",
+        "canonical": "oklch(96.2% 0.014 23)",
+        "tonalRamp": [
+          "#110908",
+          "#2c2222",
+          "#493f3e",
+          "#695e5d",
+          "#8b7f7e",
+          "#aea2a1",
+          "#d2c6c5",
+          "#f8ebea"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Answer Paper",
+        "canonical": "oklch(99.1% 0.003 265)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "paper-tint": {
+        "role": "neutral",
+        "displayName": "Paper Tint",
+        "canonical": "oklch(97.1% 0.010 253)",
+        "tonalRamp": [
+          "#080b0f",
+          "#22252a",
+          "#3e4247",
+          "#5d6267",
+          "#7e8388",
+          "#a1a5ab",
+          "#c5cacf",
+          "#eaeff5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pale Rule",
+        "canonical": "oklch(90.7% 0.028 251)",
+        "tonalRamp": [
+          "#080b0f",
+          "#20262c",
+          "#3a434d",
+          "#576370",
+          "#778492",
+          "#9ca6b2",
+          "#c2cad3",
+          "#eaeff5"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "oklch(80.5% 0.052 253)",
+        "tonalRamp": [
+          "#060c12",
+          "#1c2632",
+          "#344356",
+          "#4e637c",
+          "#6e849f",
+          "#95a7bd",
+          "#bdcbdb",
+          "#e7effa"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(24.8% 0.037 262)",
+        "tonalRamp": [
+          "#080b10",
+          "#20252f",
+          "#3a4251",
+          "#576275",
+          "#778397",
+          "#9ca6b6",
+          "#c2cad6",
+          "#eaeff7"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Second",
+        "canonical": "oklch(44.5% 0.048 263)",
+        "tonalRamp": [
+          "#080b12",
+          "#1f2532",
+          "#384255",
+          "#54617a",
+          "#75839d",
+          "#9aa5bb",
+          "#c1c9da",
+          "#e9effa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home exam-cover title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles inside the cover opener."
+      },
+      "headline-section": {
+        "displayName": "Headline Section",
+        "purpose": "h2 sections and answer-part titles (24px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3, topic and lab list titles."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Counters in the procedure strip and method part list."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, 70ch measure."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One paragraph under a page title."
+      },
+      "grader-mark": {
+        "displayName": "Grader Mark",
+        "purpose": "Red italic margin marks beside model answers, rotated -0.6deg."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Rail links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase table heads, Part N, Hint, Technique, problem sources."
+      },
+      "label-cover": {
+        "displayName": "Label Cover",
+        "purpose": "Tracked caps on cover fields, rail groups, imprint."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Crumbs, bylines, captions, footers."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Recurrences, parameters, lab numbers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cover-lift",
+        "value": "0 1px 0 rgba(22, 50, 106, 0.25), 0 14px 30px -18px rgba(22, 50, 106, 0.45)",
+        "purpose": "Home exam cover resting on the page."
+      },
+      {
+        "name": "opener-lift",
+        "value": "0 1px 0 rgba(22, 50, 106, 0.25), 0 12px 26px -20px rgba(22, 50, 106, 0.5)",
+        "purpose": "Inner-page cover openers."
+      },
+      {
+        "name": "paper-slip",
+        "value": "0 1px 2px rgba(22, 50, 106, 0.18)",
+        "purpose": "Current rail link, a white slip on the cover."
+      },
+      {
+        "name": "inset-outline",
+        "value": "inset 0 0 0 1.5px #7ea8d6",
+        "purpose": "Today's row in the study plan (drawn outline, not elevation)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing; all reveals and state changes."
+      },
+      {
+        "name": "page-in",
+        "value": "0.35s; opacity 0.4 -> 1, translateY 6px -> 0",
+        "purpose": "Each route's answer page settles in."
+      },
+      {
+        "name": "unfold",
+        "value": "0.38s; clip-path inset(0 0 100% 0) -> inset(0)",
+        "purpose": "Model answer unfolds downward."
+      },
+      {
+        "name": "mark-in",
+        "value": "0.45s, 0.12s delay; translateX 10px -> 0 at -0.6deg",
+        "purpose": "Grader marks slide into the margin."
+      },
+      {
+        "name": "slip",
+        "value": "0.25s; translateY -4px -> 0, fade in",
+        "purpose": "Hints and drill feedback."
+      },
+      {
+        "name": "state",
+        "value": "0.15s background-color / border-color",
+        "purpose": "Hover on links, buttons, cells, options."
+      },
+      {
+        "name": "meter",
+        "value": "0.3-0.4s width",
+        "purpose": "Lab step progress and level bars."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition removed",
+        "purpose": "prefers-reduced-motion: reduce makes every reveal instant."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail-collapse",
+        "value": "960px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "print",
+        "value": "print"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Navy printed button; the cover's Continue action uses the large size.",
+      "html": "<button class=\"ds-btn\">Show model answer</button> <button class=\"ds-btn ds-btn-lg\">Continue: question 3, Cut graphs <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: var(--f-cover); font-stretch: 92%; font-weight: 620; font-size: 15.5px; line-height: 1.2; padding: 9px 16px; border-radius: 3px; background: var(--navy, #16326a); color: #fff; border: 1.5px solid var(--navy, #16326a); transition: background-color 0.15s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: #0d2552; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: 2px; } .ds-btn-lg { font-size: 17px; padding: 12px 20px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Transparent navy-bordered button for Hint, Notes and the technique check.",
+      "html": "<button class=\"ds-btn-quiet\">Hint</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-family: var(--f-cover); font-stretch: 92%; font-weight: 620; font-size: 15.5px; line-height: 1.2; padding: 9px 16px; border-radius: 3px; background: transparent; color: var(--navy, #16326a); border: 1.5px solid var(--navy, #16326a); transition: background-color 0.15s; } .ds-btn-quiet:hover { background: var(--paper-tint, #f1f6fc); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Square-cornered filter chip; pressed inverts to navy.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\">All techniques</button> <button class=\"ds-chip\" aria-pressed=\"false\">Network flow</button>",
+      "css": ".ds-chip { font-family: var(--f-cover); font-size: 14px; padding: 5px 11px; border: 1.5px solid var(--rule-strong, #a8c2e1); border-radius: 2px; background: var(--paper, #fbfcfe); color: var(--navy, #16326a); cursor: pointer; } .ds-chip:hover { background: var(--paper-tint, #f1f6fc); } .ds-chip[aria-pressed=\"true\"] { background: var(--navy, #16326a); color: #fff; border-color: var(--navy, #16326a); } .ds-chip:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Cover Rail",
+      "kind": "nav",
+      "refersTo": "cover-rail",
+      "description": "Blue-book cover rail: title, Name/Course/Exam fields, section list with a paper-slip current item.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-rail-name\">Algorithm Studio</span><span class=\"ds-rail-kind\">Examination book</span><dl class=\"ds-rail-fields\"><div><dt>Course</dt><dd>CSE 202</dd></div><div><dt>Exam</dt><dd>Tue, Dec 8</dd></div></dl><a href=\"#\">How to answer</a><a href=\"#\" aria-current=\"page\">Dynamic programming</a><a href=\"#\">Network flow</a></nav>",
+      "css": ".ds-rail { position: relative; display: flex; flex-direction: column; width: 292px; padding: 26px 22px 30px; background: var(--cover, #9fc2e7); color: var(--navy, #16326a); } .ds-rail::before { content: \"\"; position: absolute; inset: 9px; border: 1.5px solid var(--navy, #16326a); opacity: 0.55; pointer-events: none; } .ds-rail-name { font-family: var(--f-cover); font-stretch: 72%; font-weight: 800; font-size: 31px; line-height: 0.95; text-transform: uppercase; padding: 0 6px; } .ds-rail-kind { font-family: var(--f-cover); font-weight: 600; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; margin-top: 7px; padding: 0 6px; } .ds-rail-fields { margin: 18px 6px 14px; display: grid; gap: 7px; } .ds-rail-fields div { display: grid; grid-template-columns: 58px 1fr; align-items: end; gap: 8px; } .ds-rail-fields dt { font-family: var(--f-cover); font-weight: 650; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; padding-bottom: 3px; } .ds-rail-fields dd { margin: 0; border-bottom: 1px solid var(--navy, #16326a); font-family: var(--f-body); font-style: italic; font-size: 16px; color: #0f2552; } .ds-rail a { display: block; padding: 3px 8px; margin: 1px 0; color: var(--navy, #16326a); text-decoration: none; font-family: var(--f-cover); font-stretch: 92%; font-weight: 520; font-size: 15px; line-height: 1.3; border-radius: 3px; transition: background-color 0.15s; } .ds-rail a:hover { background: var(--cover-light, #bdd5ef); } .ds-rail a[aria-current=\"page\"] { background: var(--paper, #fbfcfe); font-weight: 650; box-shadow: 0 1px 2px rgba(22, 50, 106, 0.18); } .ds-rail a:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Page Opener",
+      "kind": "card",
+      "refersTo": "page-opener",
+      "description": "Cover-blue opener that starts every inner page: crumb, condensed caps title, lede.",
+      "html": "<header class=\"ds-opener\"><p class=\"ds-crumb\">Cover / Topics / after the midterm</p><h1>Dynamic programming</h1><p class=\"ds-lede\">Turn a recursive case analysis into a table and read the answer off.</p></header>",
+      "css": ".ds-opener { position: relative; background: var(--cover, #9fc2e7); color: var(--navy, #16326a); padding: 26px 30px 22px; border-radius: 3px; box-shadow: 0 1px 0 rgba(22, 50, 106, 0.25), 0 12px 26px -20px rgba(22, 50, 106, 0.5); } .ds-opener::before { content: \"\"; position: absolute; inset: 7px; border: 1.5px solid var(--navy, #16326a); opacity: 0.5; pointer-events: none; } .ds-opener h1 { font-family: var(--f-cover); font-stretch: 78%; font-weight: 780; font-size: clamp(38px, 4.6vw, 56px); line-height: 1; margin: 0 0 10px; text-transform: uppercase; letter-spacing: -0.005em; } .ds-crumb { font-family: var(--f-cover); font-size: 13.5px; color: #23406f; margin: 0 0 18px; } .ds-lede { font-family: var(--f-body); font-size: 20px; line-height: 1.5; color: #23406f; max-width: 62ch; margin: 0 0 4px; }"
+    },
+    {
+      "name": "Score Grid Cell",
+      "kind": "custom",
+      "refersTo": "exam-cover",
+      "description": "Question | Worked score grid: empty dashed square, mono fraction, or a red grader tick.",
+      "html": "<table class=\"ds-score\"><thead><tr><th>1</th><th>2</th><th>3</th><th>Total</th></tr></thead><tbody><tr><td data-state=\"done\"><a href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Path through U</span></a></td><td><a href=\"#\"><b>2/5</b><span>First later larger</span></a></td><td><a href=\"#\"><i></i><span>Cut graphs</span></a></td><td class=\"ds-total\"><strong>1</strong>/ 7</td></tr></tbody></table>",
+      "css": ".ds-score { border-collapse: collapse; width: 100%; table-layout: fixed; background: var(--paper, #fbfcfe); border: 1.5px solid var(--navy, #16326a); } .ds-score th, .ds-score td { border: 1px solid var(--navy-2, #2f4c85); padding: 0; text-align: center; vertical-align: middle; } .ds-score th { font-family: var(--f-cover); font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy, #16326a); padding: 6px 4px; border-bottom: 1.5px solid var(--navy, #16326a); } .ds-score a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; padding: 10px 4px; text-decoration: none; color: var(--navy, #16326a); transition: background-color 0.15s; } .ds-score a:hover { background: var(--paper-tint, #f1f6fc); } .ds-score a:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: -4px; } .ds-score td[data-state=\"done\"] a { color: var(--red, #bf2a20); } .ds-score i { width: 22px; height: 22px; border: 1.5px dashed var(--rule-strong, #a8c2e1); border-radius: 2px; } .ds-score b { font-family: var(--f-mono); font-weight: 400; font-size: 15px; } .ds-score span { font-family: var(--f-cover); font-stretch: 85%; font-size: 13px; line-height: 1.15; color: var(--ink-2, #46546f); } .ds-total { font-family: var(--f-cover); font-size: 13px; color: var(--ink-2, #46546f); } .ds-total strong { display: block; font-size: 34px; font-stretch: 75%; font-weight: 800; line-height: 1; color: var(--navy, #16326a); }"
+    },
+    {
+      "name": "Write-here Pad",
+      "kind": "input",
+      "refersTo": "write-pad",
+      "description": "Textarea ruled like an answer page; the only place notebook ruling appears.",
+      "html": "<textarea class=\"ds-pad\" rows=\"4\" placeholder=\"Notes for this part. Your real answer goes on paper.\"></textarea>",
+      "css": ".ds-pad { display: block; width: 100%; max-width: 560px; resize: vertical; border: 1px solid var(--rule-strong, #a8c2e1); border-radius: 2px; padding: 0 12px; font-family: var(--f-body); font-size: 17px; line-height: 32px; color: var(--ink, #172133); background-color: var(--paper, #fbfcfe); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule, #d3e2f3) 31px, var(--rule, #d3e2f3) 32px); background-attachment: local; } .ds-pad::placeholder { font-style: italic; color: #6f7d96; } .ds-pad:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Model Answer with Grader Marks",
+      "kind": "custom",
+      "refersTo": "grader-mark",
+      "description": "Revealed model part under a navy rule, red italic grader marks sliding into the margin.",
+      "html": "<div class=\"ds-model\"><div class=\"ds-model-text\"><p>T(n) = 4T(n/2) + O(1): a = 4, b = 2, d = 0, so a &gt; b<sup>d</sup> and T(n) = O(n<sup>2</sup>).</p></div><aside class=\"ds-marks\"><p>Final A explicitly asks for the Master Theorem parameters. Write a, b, d and the case.</p></aside></div>",
+      "css": ".ds-model { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 250px); gap: 30px; font-family: var(--f-body); color: var(--ink, #172133); } .ds-model-text { border-top: 2px solid var(--navy, #16326a); padding-top: 12px; animation: ds-unfold 0.38s cubic-bezier(0.16, 1, 0.3, 1); } .ds-marks { padding-top: 12px; } .ds-marks p { color: var(--red, #bf2a20); font-style: italic; font-size: 15.5px; line-height: 1.45; margin: 0 0 14px; transform: rotate(-0.6deg); transform-origin: left top; animation: ds-mark-in 0.45s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both; } @keyframes ds-unfold { from { clip-path: inset(0 0 100% 0); opacity: 0.6; } to { clip-path: inset(0 0 0 0); opacity: 1; } } @keyframes ds-mark-in { from { opacity: 0; transform: translateX(10px) rotate(-0.6deg); } to { opacity: 1; transform: rotate(-0.6deg); } } @media (prefers-reduced-motion: reduce) { .ds-model-text, .ds-marks p { animation: none; } }"
+    },
+    {
+      "name": "Drill Options",
+      "kind": "custom",
+      "refersTo": "drill-option",
+      "description": "Technique-picker options: correct fills pale cover, wrong goes red wash with a strike.",
+      "html": "<div class=\"ds-drill\"><button>Greedy</button><button data-state=\"right\">Network flow</button><button data-state=\"wrong\">Divide and conquer</button><button disabled>Dynamic programming</button></div>",
+      "css": ".ds-drill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ds-drill button { text-align: left; padding: 13px 15px; border: 1.5px solid var(--rule-strong, #a8c2e1); border-radius: 3px; background: var(--paper, #fbfcfe); cursor: pointer; font-family: var(--f-cover); font-stretch: 92%; font-weight: 560; font-size: 16px; color: var(--navy, #16326a); transition: background-color 0.15s, border-color 0.15s; } .ds-drill button:hover:not(:disabled) { background: var(--paper-tint, #f1f6fc); border-color: var(--navy, #16326a); } .ds-drill button:focus-visible { outline: 3px solid var(--navy, #16326a); outline-offset: 2px; } .ds-drill button:disabled { opacity: 0.45; cursor: default; } .ds-drill button[data-state=\"right\"] { border-color: var(--navy, #16326a); background: var(--cover-light, #bdd5ef); } .ds-drill button[data-state=\"wrong\"] { border-color: var(--red, #bf2a20); color: var(--red, #bf2a20); background: var(--red-wash, #fcefee); text-decoration: line-through; text-decoration-thickness: 1.5px; }"
+    },
+    {
+      "name": "Problem Statement",
+      "kind": "card",
+      "refersTo": "statement-box",
+      "description": "Printed box: paper, 1.5px navy rule, 2px corners, serif statement.",
+      "html": "<section class=\"ds-statement\"><p>Given a directed graph G and a set U of vertices, find a path from s to t that passes through every vertex of U.</p></section>",
+      "css": ".ds-statement { max-width: 620px; border: 1.5px solid var(--navy, #16326a); border-radius: 2px; padding: 18px 22px 6px; background: var(--paper, #fbfcfe); font-family: var(--f-body); font-size: 18px; line-height: 1.6; color: var(--ink, #172133); } .ds-statement p { margin: 0 0 14px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Graded Blue Book",
+    "overview": "**Creative North Star: \"The Graded Blue Book\"**\n\nThe site is an exam blue book that has already been through the grader's hands. Its outside is cover print: a pale cornflower field printed in deep navy, framed by a thin inset rule, carrying the course, name and exam-date fields like the real booklet. Its inside is answer pages: cool white paper with a single red margin rule down the left, navy apparatus (headings, tables, buttons) and a scholarly serif for everything you read. Red ink belongs to the grader alone, and it arrives only when a model answer is revealed, a trap is named, a choice is wrong, or a part is ticked as earned.\n\nDensity is that of a well-set study text, not a dashboard: one reading column held to a 70-character measure, generous section breaks, tables and boxed statements where the exam itself would use them. Progress is shown the way an exam shows it, as a Question | Points score grid, never as rings or bars. There are no cards; containers are either cover printings (blue, framed, lifted slightly off the page) or printed boxes (paper with a 1.5px navy rule).\n\nThe world rejects the generic course dashboard: card grids, progress rings, tinted success-green panels and colour-coded difficulty badges. Motion is paper-like and brief, used only where something is revealed.",
+    "keyCharacteristics": [
+      "Two materials only: cover-blue print (rail, home cover, page openers, question numbers) and white answer paper with a red margin rule.",
+      "Navy is the ink of print and apparatus; red is the grader's pen and nothing else.",
+      "Condensed heavy Archivo caps for cover print and numbers, STIX Two Text for reading, JetBrains Mono for parameters and recurrences.",
+      "Square-ish print geometry: 1.5px navy rules, 2–4px corners, no pills, no cards.",
+      "Pale-blue notebook ruling appears only inside the write-here pads.",
+      "Reveal motion (unfold, marks slipping into the margin) is the only ornament motion; reduced motion makes it instant."
+    ],
+    "rules": [
+      {
+        "name": "The Grader's Pen Rule",
+        "body": "Red is reserved for what a grader would write: marks, ticks on earned work, traps, wrong answers, rejected items. It never decorates a heading, a button, a link, a chart series or a callout. If removing the red would not remove a judgment, the red is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cover Stock Rule",
+        "body": "Cover blue is cover material: the rail, the home exam cover, the inner-page opener and the question-number box. Inside the answer page it appears only as Pale Cover fill states, never as a panel colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Archivo prints the booklet; STIX writes in it. Anything a student or grader would write (statements, answers, marks, plan items, cover field values) is in the serif; anything the booklet prints (titles, numbers, labels, controls) is in Archivo. Mono only carries math that would break in proportional type.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Hierarchy in Archivo comes from the width axis as much as from size: the bigger and more cover-like the role, the narrower (68% display, 78% page title, 88% section, 92% title and UI). Do not set Archivo display text at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Paper Rule",
+        "body": "Only cover stock casts a shadow. Anything on the answer page is ruled, boxed or tinted, never lifted.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every inner page with a cover-blue opener (title, crumb or byline, lede) so each route reads as a new printing of the cover.",
+      "**Do** keep the red margin rule on every answer page at 72px (22px under 960px) and start content 44px (20px) past it.",
+      "**Do** use red only for grader judgments: marks, earned ticks, traps, wrong choices, rejected items, and the storage-failure alert.",
+      "**Do** show progress as score-grid cells, fractions and ticks, the way an exam's cover shows points.",
+      "**Do** frame anything printed on the page with a 1.5px navy rule and 2–3px corners.",
+      "**Do** set reading text in STIX Two Text at 18px / 1.6 within 70ch, and recurrences and parameters in JetBrains Mono.",
+      "**Do** narrow Archivo through its width axis as roles get larger (68% to 92%).",
+      "**Do** keep motion to short reveals on the ease-out curve (cubic-bezier(0.16, 1, 0.3, 1), 0.15–0.45s) and make every one instant under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use card grids, progress rings, tinted success-green panels or colour-coded badges; this world replaced exactly that dashboard.",
+      "**Don't** use red for headings, links, buttons, emphasis, chart series or decoration.",
+      "**Don't** use cover blue as a panel or section background inside the answer page; inside it, blue appears only as Pale Cover fill states.",
+      "**Don't** put notebook ruling (repeating pale horizontal lines) anywhere but the write-here pads; row dividers and table rules are single hairlines.",
+      "**Don't** lift paper elements with shadows; only cover printings cast one.",
+      "**Don't** set Archivo display text at normal width or in light weights.",
+      "**Don't** use pill shapes or large radii on controls; corners stop at 4px."
+    ]
+  }
+}

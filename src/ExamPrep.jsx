@@ -26,24 +26,24 @@ export function ExamPrep({ id = 'start', go }) {
     </div>
   </>;
 }
-function ExchangeLab() {
+export function ExchangeLab() {
   const [wa,setWa]=useState(1),[wb,setWb]=useState(4),[show,setShow]=useState(false);
   const ab=wa+3*wb,ba=2*wb+3*wa;
-  return <section className="card content-card exam-section"><span className="eyebrow">EXPERIMENT WITH THE EXCHANGE</span><h2>When should the two jobs swap?</h2>
+  return <section className="mini-lab"><h3>When should the two jobs swap?</h3>
     <p>Durations: A takes 1, B takes 2. Change the input weights. Predict which order is cheaper before revealing the comparison.</p>
     <div className="two-column"><label>A’s weight: <strong>{wa}</strong><input aria-label="Weight of A" type="range" min="1" max="8" value={wa} onChange={e=>{setWa(+e.target.value);setShow(false)}} /></label><label>B’s weight: <strong>{wb}</strong><input aria-label="Weight of B" type="range" min="1" max="8" value={wb} onChange={e=>{setWb(+e.target.value);setShow(false)}} /></label></div>
     <div className="job-timelines"><div><b>A then B</b><span className="job-a" style={{flex:1}}>A · ends 1</span><span className="job-b" style={{flex:2}}>B · ends 3</span></div><div><b>B then A</b><span className="job-b" style={{flex:2}}>B · ends 2</span><span className="job-a" style={{flex:1}}>A · ends 3</span></div></div>
     <button className="button secondary" onClick={()=>setShow(!show)}>{show?'Hide comparison':'Reveal cost comparison'}</button>
-    {show && <div className="hint-box" role="status"><p>A then B: {wa} × 1 + {wb} × 3 = <b>{ab}</b>. B then A: {wb} × 2 + {wa} × 3 = <b>{ba}</b>.</p><p>Difference (AB − BA) = wB·tA − wA·tB = {wb} − {wa*2} = <b>{ab-ba}</b>. {ab<ba?'A first is better.':ab>ba?'B first is better.':'Both orders tie.'}</p><p>Both schedules remain feasible. Only after checking this do we use the sign of the cost difference.</p></div>}
+    {show && <div className="feedback" role="status"><p>A then B: {wa} × 1 + {wb} × 3 = <b>{ab}</b>. B then A: {wb} × 2 + {wa} × 3 = <b>{ba}</b>.</p><p>Difference (AB − BA) = wB·tA − wA·tB = {wb} − {wa*2} = <b>{ab-ba}</b>. {ab<ba?'A first is better.':ab>ba?'B first is better.':'Both orders tie.'}</p><p>Both schedules remain feasible. Only after checking this do we use the sign of the cost difference.</p></div>}
   </section>;
 }
-function LoadLab() {
+export function LoadLab() {
   const jobs=[3,3,2,2,2]; const [step,setStep]=useState(0); const loads=[0,0],assigned=[[],[]];
   for(let i=0;i<step;i++){const m=loads[0]<=loads[1]?0:1;loads[m]+=jobs[i];assigned[m].push(jobs[i]);}
-  return <section className="card content-card exam-section"><span className="eyebrow">TRACE THE COUNTEREXAMPLE</span><h2>Greedy can be good without being optimal</h2><p>Jobs in descending order: 3, 3, 2, 2, 2. Ties go to machine 1. Place each next job on the less-loaded machine.</p>
+  return <section className="mini-lab"><h3>Greedy can be good without being optimal</h3><p>Jobs in descending order: 3, 3, 2, 2, 2. Ties go to machine 1. Place each next job on the less-loaded machine.</p>
     {loads.map((v,i)=><div className="load-row" key={i}><strong>Machine {i+1}: {v}</strong><div>{assigned[i].map((t,j)=><span key={j} style={{width:t*30}}>{t}</span>)}</div></div>)}
     <div className="button-row"><button className="button" disabled={step===jobs.length} onClick={()=>setStep(step+1)}>Assign next job</button><button className="button secondary" onClick={()=>setStep(0)}>Reset jobs</button></div>
-    {step===5 && <div className="hint-box" role="status">Greedy makespan = 7. Total work / 2 = 6 is a lower bound. The partition (3+3) and (2+2+2) attains 6, so OPT = 6. This example establishes ratio ≥ 7/6 for the worst case; it does not prove a universal upper bound.</div>}
+    {step===5 && <div className="feedback" role="status">Greedy makespan = 7. Total work / 2 = 6 is a lower bound. The partition (3+3) and (2+2+2) attains 6, so OPT = 6. This example establishes ratio ≥ 7/6 for the worst case; it does not prove a universal upper bound.</div>}
   </section>;
 }
 
