@@ -187,9 +187,7 @@ export function DijkstraLab({ compact = false, onComplete }) {
   return (
     <div className="lab-content">
       <div className="lab-top">
-        <span className="eyebrow">
-          <span className="live-dot" /> INTERACTIVE WALKTHROUGH
-        </span>
+        <span />
         <label className="select-wrap">
           <span className="sr-only">Graph example</span>
           <select
@@ -232,8 +230,8 @@ export function DijkstraLab({ compact = false, onComplete }) {
         </div>
         {!compact && (
           <div className="distance-table">
-            <span className="eyebrow">THE ALGORITHM’S MEMORY</span>
             <table>
+              <caption>The algorithm’s memory</caption>
               <thead>
                 <tr>
                   <th>Vertex</th>
@@ -327,7 +325,7 @@ export function MSTLab({ onComplete }) {
   return (
     <div className="lab-content">
       <div className="lab-top">
-        <span className="eyebrow">KRUSKAL · UNDIRECTED GRAPH</span>
+        <span className="lab-label">KRUSKAL · UNDIRECTED GRAPH</span>
         <span className="pill">
           Weight: {f.total} · {f.components} components
         </span>
@@ -413,7 +411,7 @@ export function ReductionLab({ onComplete }) {
   return (
     <div className="lab-content">
       <div className="lab-top">
-        <span className="eyebrow">BOTTLENECK PATH → REACHABILITY</span>
+        <span className="lab-label">BOTTLENECK PATH → REACHABILITY</span>
         <span className="pill">Threshold B = {threshold}</span>
       </div>
       <p className="lab-description">
@@ -497,7 +495,7 @@ export function GreedyLab({ onComplete }) {
   return (
     <div className="lab-content">
       <div className="lab-top">
-        <span className="eyebrow">INTERVAL SCHEDULING</span>
+        <span className="lab-label">INTERVAL SCHEDULING</span>
         <select
           aria-label="Greedy rule"
           value={rule}
@@ -591,7 +589,7 @@ export function AmortizedLab({ onComplete }) {
   return (
     <div className="lab-content">
       <div className="lab-top">
-        <span className="eyebrow">EXPENSIVE NOW, CHEAPER LATER</span>
+        <span className="lab-label">EXPENSIVE NOW, CHEAPER LATER</span>
         <div className="segmented">
           {["register", "union-find"].map((m) => (
             <button

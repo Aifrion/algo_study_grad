@@ -141,7 +141,53 @@ test("Path compression preserves roots and reduces repeated traversal", () => {
   assert.equal(parents.H, "G");
 });
 test("Countdown uses Los Angeles calendar dates including UTC boundary and DST", () => {
-  assert.equal(daysUntilExam(new Date("2026-10-22T05:00:00Z")), 17);
-  assert.equal(daysUntilExam(new Date("2026-11-07T08:01:00Z")), 0);
-  assert.equal(daysUntilExam(new Date("2026-11-08T08:01:00Z")), -1);
+  assert.equal(daysUntilExam(new Date("2026-12-03T05:00:00Z")), 6); // Dec 2, 9 PM Pacific
+  assert.equal(daysUntilExam(new Date("2026-12-08T08:01:00Z")), 0);
+  assert.equal(daysUntilExam(new Date("2026-12-09T08:01:00Z")), -1);
+});
+
+import { masterCase, filesDP, maxFlowSteps } from "../src/algorithms.js";
+
+test("master theorem cases", () => {
+  assert.equal(masterCase(4, 2, 0).result, "O(n^2)");
+  assert.equal(masterCase(2, 2, 1).result, "O(n^1 log n)");
+  assert.equal(masterCase(1, 2, 1).case, "top-heavy");
+  assert.equal(masterCase(9, 3, 0).result, "O(n^2)");
+  assert.equal(masterCase(5, 3, 1).case, "bottom-heavy");
+});
+
+test("files DP matches Final A table and brute force", () => {
+  const r = filesDP("ABCDEF".split(""), [["B", "C"], ["B", "D"], ["D", "F"], ["E", "F"]], 1, 3);
+  assert.deepEqual(r.rows.map((x) => x.best), [0, 0, 0, 1, 2, 2, 3]);
+  assert.equal(r.answer, 3);
+  // brute force over all compositions on random instances
+  for (let trial = 0; trial < 200; trial++) {
+    const n = 1 + Math.floor(Math.random() * 7), items = "ABCDEFG".slice(0, n).split("");
+    const k = 1 + Math.floor(Math.random() * 2), l = k + Math.floor(Math.random() * 3);
+    const pairs = [];
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if (Math.random() < 0.3) pairs.push([items[a], items[b]]);
+    let best = -Infinity;
+    for (let mask = 0; mask < 1 << (n - 1); mask++) {
+      const cuts = [0];
+      for (let i = 1; i < n; i++) if (mask & (1 << (i - 1))) cuts.push(i);
+      cuts.push(n);
+      let ok = true, sc = 0;
+      for (let g = 0; g + 1 < cuts.length; g++) {
+        const len = cuts[g + 1] - cuts[g];
+        if (len < k || len > l) ok = false;
+        sc += pairs.filter(([x, y]) => { const px = items.indexOf(x), py = items.indexOf(y); return px >= cuts[g] && py < cuts[g + 1] && py >= cuts[g] && px < cuts[g + 1]; }).length;
+      }
+      if (ok) best = Math.max(best, sc);
+    }
+    assert.equal(filesDP(items, pairs, k, l).answer, best);
+  }
+});
+
+test("grading network has max flow 19", () => {
+  const nodes = ["s", "A", "B", "C", "P1", "P2", "P3", "t"];
+  const big = 99;
+  const edges = [["s", "A", 10], ["s", "B", 5], ["s", "C", 6], ["A", "P1", big], ["A", "P3", big], ["B", "P2", big], ["B", "P3", big], ["C", "P1", big], ["C", "P2", big], ["C", "P3", big], ["P1", "t", 5], ["P2", "t", 6], ["P3", "t", 8]];
+  const r = maxFlowSteps(nodes, edges, "s", "t");
+  assert.equal(r.total, 19);
+  assert.ok(r.steps.length >= 3);
 });

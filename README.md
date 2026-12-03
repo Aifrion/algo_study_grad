@@ -1,77 +1,60 @@
-# Algorithm Studio
+# Algorithm Studio · CSE 202 Final
 
-An interactive study website for CSE 202, based on the seven supplied lecture decks. It emphasizes algorithm design, proof of correctness, and complexity analysis in preparation for the November 7, 2026 midterm.
+A study site for the CSE 202 final exam (Tuesday, December 8, 2026), designed as an exam blue book. It teaches each technique from the course and, above all, the procedure for writing an answer the way the answer keys grade it: specification, algorithm, correctness, runtime.
+
+Live site: https://aifrion.github.io/algo_study_grad/
+
+## What’s inside
+
+- **Cover:** days to the exam, a score grid for the seven prep problems (every question on last Winter’s final came from them), the four-part answer procedure, and a day-by-day plan.
+- **How to answer:** the four parts, the citing rules from the exam cover page, templates for each technique (specification, reduction, greedy proofs, approximation, divide and conquer, the nine-part DP write-up, decision → optimization, flow reductions), a recognition table and a trap list.
+- **Topics (13):** divide and conquer, FFT, Select, parallel algorithms and backtracking, dynamic programming, DP for shortest paths and network flow (after the midterm); graph search and reductions, Dijkstra, greedy, MST, amortized analysis and greedy approximation (before). Each has key ideas, how to answer that kind of problem, a worked example, where points are lost, times to cite, a lab where one exists, and links to practice.
+- **Guided problems (18):** the seven prep problems (parts follow Final A’s sub-questions), HW5 graded problems 1–5 plus Interleaving, and selected HW3/HW4 problems. Each part is attempted on paper first; hint and model answer open separately, with the grader’s notes in the margin. Mark a part done when your version would earn the points.
+- **Technique drills (14):** read a problem, pick the technique, see the signal.
+- **Labs:** Master Theorem, filling the Files DP table, Edmonds–Karp on the Grading network, plus the midterm labs (Dijkstra, bottleneck threshold, interval scheduling, Kruskal, amortized analysis).
+- **Cheat sheet:** runtimes, Master Theorem, templates, flow facts, traps and the blue-book checklist. Prints without the navigation.
+- **Midterm archive:** the midterm version’s detailed notes, its 20 practice prompts and the lecture PDFs.
+
+Progress (parts done, notes, drill answers) is saved in the browser’s localStorage on one device. There are no accounts, API keys, AI calls or backend.
+
+## Sources
+
+Topic notes cite the lecture decks by slide number (weeks 1, 3–6, 8, 9) or the PDFs in `public/lectures/` by page. Prep-problem model answers follow a study guide whose worked examples were checked by brute force. HW5 graded solutions were written for this site and checked against brute force on random instances (Stablest subsequence, Stablest path, Cafe placement, Knapsack with repetitions, Minimizing trucks). HW3/HW4 model answers paraphrase the answer keys. See [docs/content-guide.md](docs/content-guide.md).
 
 ## Run locally
 
-Requires Node.js 22.12+ (tested with 24.19.0) and npm. No accounts, API keys, backend, or external services are required.
+Requires Node.js 22.12+ and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-In the cloud workspace, use a writable npm cache:
+`npm run build` writes static files to `dist/`. Routing uses the URL hash, so any static host works, including a GitHub Pages project subdirectory.
+
+## Tests
 
 ```sh
-cd /workspace/algo_study_grad
-npm ci --cache /workspace/.npm-cache --no-audit --no-fund
-npm run dev -- --port 5173 --strictPort
+npm test          # algorithm tests, including brute-force checks of the Files DP and the max-flow lab
+npm run test:e2e  # browser tests: cover, guided problems, drills, labs, phone layout
 ```
 
-The development server binds to all interfaces. Use the hosting platform's supported access mechanism. Onboarding does not publish a public site. Build static production files with `npm run build`; output is in `dist/`. Hash routing avoids server-side route rewrites. Deploy the entire output, including `lectures/`, to a static host. Relative asset URLs also support a project subdirectory such as GitHub Pages.
-
-## Study features
-
-- **Dijkstra:** predict the next finalized vertex, step forward/back, inspect distances and predecessors, and explore zero-weight edges and unreachable targets.
-- **Reductions:** adjust a bottleneck threshold and test reachability with both-direction correctness explanations.
-- **Greedy:** compare earliest-finish, earliest-start, and shortest-duration interval choices. Intervals use half-open endpoints.
-- **MST:** predict Kruskal accept/reject decisions and inspect the resulting forest, cycles, components, and weight.
-- **Amortized analysis:** experiment with the lecture cash register potential, then run repeated finds on a union-by-rank tree with path compression.
-- Reorder proof steps, study runtime breakdowns, compare dense/sparse priority queue costs, and check conceptual understanding.
-- Eight detailed exam-prep chapters: answer structure, greedy, reductions, shortest paths, order notation, MST, amortized analysis, and approximation. Worked lemmas, recall reveals, weighted-job swap exploration, and load-balancing traces.
-- Twenty free-response exercises with hidden hints, checklists, and reference outlines. Copy/download prompts for discussion in chat; no website answer fields or AI calls.
-- Lecture library with source PDF page links, printable proof toolkit, and a suggested study plan.
-
-Progress persists in browser localStorage on the same origin/device. Existing drafts from the earlier practice editor are preserved and available under their corresponding exercises. No automatic proof grading, token usage, or cross-device sync is provided. Study progress records lab activity, proof ordering, and concept questions; it is not a mastery score.
-
-## Academic content and sources
-
-See [docs/content-guide.md](docs/content-guide.md) for the source mapping and scope. Professor-provided answer keys inform worked arguments and answer structure. Exercises are original or explicitly adapted from lecture/key examples. The practice midterm informs the skill map; its solutions are not revealed. The student submission and key PDFs are not published. Actual exam coverage remains unconfirmed.
-
-## Validation
-
-```sh
-npm test          # 7 algorithm tests with independent or exhaustive comparisons
-npm run build    # production compilation
-npm run test:e2e  # browser interactions, persistence, assets, and responsive layout
-```
-
-Browser tests use system Chromium at `/usr/bin/chromium`, available in this cloud image. On another machine, set `CHROMIUM_PATH` to a compatible installed Chromium executable. Playwright automatically starts Vite if needed. `npm run preview -- --port 4173 --strictPort` serves the production build.
+Browser tests use Chromium at `/usr/bin/chromium` by default; set `CHROMIUM_PATH` to use another executable.
 
 ## Code layout
 
-- `src/algorithms.js`: pure simulation logic and date calculation
-- `src/content.js`: lecture adaptations, proof blocks, original exercises, and study plan
-- `src/Labs.jsx`: interactive SVG and stateful lab components
-- `src/main.jsx`: navigation, lesson views, and persistence
-- `src/ExamPrep.jsx`: detailed notes, local interactive examples, paper-first practice
-- `src/examContent.js`: source-mapped exam preparation chapters
-- `src/examExercises.js`: additional free-response exercises
-- `src/styles.css`: responsive styles and print layout
-- `public/lectures/`: seven supplied lecture PDFs (MST filename normalized for URL compatibility)
-- `tests/`: algorithm and browser regression coverage
+- `src/main.jsx`: the book frame (cover rail, routing)
+- `src/pages/`: Cover, Method, Topic, Practice (index and guided problem), Drills, LabsPage, CheatSheet, Archive
+- `src/data/`: `topics.js`, `problems.js`, `drills.js`, `method.js` (all study content)
+- `src/NewLabs.jsx`, `src/Labs.jsx`: interactive labs; `src/algorithms.js`: their pure logic
+- `src/content.js`, `src/examContent.js`, `src/examExercises.js`: midterm-version content used by the archive and the pre-midterm topic pages
+- `src/styles.css`: the blue-book design (tokens at the top)
+- `PRODUCT.md`, `DESIGN.md`, `.impeccable/`: design context for the Impeccable skill
 
-Future cloud tasks should use the existing checkout; each task already runs in an isolated environment. Do not create a Git worktree unless explicitly requested. Install dependencies separately from starting the server: live processes do not survive environment publication/restoration.
-
-## GitHub Pages deployment
-
-The deployment target is `https://aifrion.github.io/algo_study_grad/`.
+## Deploy to GitHub Pages
 
 ```sh
 npm run deploy
 ```
 
-This builds the site and publishes only `dist/` to the remote `gh-pages` branch. It uses a temporary Git index, preserves the source checkout and staging area, and appends to deployment history without force pushing. Git push access to `origin` is required.
-
-One-time hosting configuration: in the repository's **Settings → Pages**, select **Deploy from a branch**, choose **gh-pages**, select **/ (root)**, and save. This requires repository administration access. Pushing files is not proof that hosting has been enabled; verify the URL after GitHub finishes the Pages build. No domain purchase or secret is required for the default github.io address.
+This builds the site and publishes `dist/` to the `gh-pages` branch. In the repository’s **Settings → Pages**, the source must be **Deploy from a branch → gh-pages → / (root)**.

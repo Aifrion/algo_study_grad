@@ -46,3 +46,24 @@ The supplied practice midterm informs a points/skills map without supplying its 
 Prompts now display answer requirements aligned with the supplied practice midterm: specification, algorithm, main lemma/correspondence, implementation, and total time. Requirements are included in copied and downloaded prompts. Focused proof drills and pure order-notation questions have narrower requirements rather than an artificial algorithm template. These are study instructions, not official point allocations.
 
 Three original transfer exercises add acyclic upgrade sequences with negative costs (R3), bottleneck threshold optimization (R4), and minimum refills (G5). Reference outlines remain hidden. The recommended progression is P2 → R2 → R1 → R3 → G2 → G5. P3's outline now distinguishes the residual input from the selected optimal suffix.
+
+## Final-exam edition (December 2026)
+
+The site was rebuilt as a blue-book study book for the December 8 final. New content lives in `src/data/`:
+
+| File | Contents | Sources |
+| --- | --- | --- |
+| `topics.js` | 13 topic notes (7 after the midterm, 6 before) | Week 1, 3–6, 8, 9 decks (slide numbers from the project’s `slides/index.md`); PDFs in `public/lectures/` for weeks 1–4 |
+| `problems.js` | 18 guided problems, split into exam-style parts with hints, model answers and grader notes | Winter 2026 prep sheet and Final A; HW3, HW4 keys (paraphrased); HW5 problems and ungraded key |
+| `drills.js` | 14 technique-picker drills | Prep problems, homework and lecture examples |
+| `method.js` | Answer procedure, templates, recognition table, runtime cheat sheet, traps, plan | Prep-sheet and Final A cover pages, HW instructions, answer keys |
+
+Checks:
+
+- Prep-problem worked examples (Final A instances) were verified by brute force in the study guide they come from.
+- HW5 graded solutions were verified against brute force on random small instances: Stablest subsequence (O(kn²) and an O(kn log n) Fenwick version), Stablest path, Cafe placement (DP on the last two cafes, O(n³)), Knapsack with repetitions, Minimizing trucks.
+- `npm test` checks the Files DP lab against brute force over all partitions and the Grading network’s max flow (19).
+
+Known slide errata noted on the topic pages: the Floyd–Warshall base case (must be w(s, t), not ∞), the weighted event scheduling trace (touching intervals), and the all-pairs Bellman–Ford bound (O(n²m)).
+
+The midterm version’s chapters and prompts remain under the Midterm archive. Old hash links (`#learn/…`, `#exam/…`, `#practice`) redirect to their new pages.
