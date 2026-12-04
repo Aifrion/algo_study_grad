@@ -63,6 +63,7 @@ export function CheatSheet() {
 
       <section>
         <h2>Blue-book checklist</h2>
+        <p>Write these in by hand on Monday and Tuesday, from your notes.</p>
         <ul className="checklist">{blueBook.map((b) => <li key={b}>{b}</li>)}</ul>
       </section>
     </article>

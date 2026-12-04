@@ -206,6 +206,7 @@ export const traps = [
 ];
 
 export const blueBook = [
+  "Buy a blue book (Monday). Until then, keep notes digitally and copy them in on Monday and Tuesday.",
   "One page per prep problem on this term’s sheet: spec, the algorithm in ≤ 5 lines, the key correctness sentence, runtime in every parameter, the example worked by hand, and a “what changes if…” list.",
   "Your homework answer keys (allowed in the exam): tab the ones each prep problem builds on.",
   "The runtime cheat sheet and the Master Theorem’s three cases.",
@@ -216,10 +217,10 @@ export const blueBook = [
 
 // Day-by-day plan from today to the exam (dates are this term’s).
 export const plan = [
-  { day: "Thu 12/3", focus: "Graphs and flow: this term’s prep 1 (path through U at most k times) and prep 8 (funding).", done: "Both write-ups complete, with the example illustrated." },
-  { day: "Fri 12/4", focus: "Data structures and DP: prep 2 (successor in window) and prep 6 (list coloring).", done: "You can run both on the sheet’s examples from your notes." },
-  { day: "Sat 12/5", focus: "Bookmarks 1–3 (prep 3, 4, 5): DP, greedy proof, decision + binary search.", done: "Three write-ups, one technique each, all illustrated on one instance." },
-  { day: "Sun 12/6", focus: "Prep 7 (lunchbox): NP-hardness and the approximation ratio. Then a timed pass over all eight.", done: "Every part attempted; weak parts listed." },
-  { day: "Mon 12/7", focus: "Variants: last Winter’s worked problems and the technique drills. Write the blue book; tab your answer keys.", done: "Blue book complete." },
-  { day: "Tue 12/8", focus: "Final exam. Light review of the blue book only.", done: "" },
+  { day: "Thu 12/3", focus: "Prep 1 (path through U at most k times): finish the “at least one” floors write-up, then extend it. Then prep 8 (funding). Take notes digitally. If stuck on the technique, read Winter 1 and Winter 7.", done: "Both write-ups in your notes, with the sheet’s example illustrated." },
+  { day: "Fri 12/4", focus: "Prep 2 (successor in window) and prep 6 (list coloring). If stuck, read Winter 2 and Winter 4.", done: "You can run both on the sheet’s examples from your notes alone." },
+  { day: "Sat 12/5", focus: "Bookmarks 1–3 (prep 3, 4, 5): DP, greedy proof, decision + binary search. If stuck, read Winter 4 and Winter 6.", done: "Three write-ups, each illustrated on the same small instance." },
+  { day: "Sun 12/6", focus: "Prep 7 (lunchbox): NP-hardness and the approximation ratio. Then a pass over all eight on new small examples and “what changes if…” variants.", done: "Every part attempted; weak parts listed." },
+  { day: "Mon 12/7", focus: "Buy a blue book. Copy your notes in by hand, one page per prep problem (see the checklist on the cheat sheet). Redo weak parts; tab the homework answer keys.", done: "All eight problems in the blue book." },
+  { day: "Tue 12/8", focus: "Before the exam: add the runtime table, Master Theorem, templates and traps to the blue book, then read it through once. Exam.", done: "" },
 ];
