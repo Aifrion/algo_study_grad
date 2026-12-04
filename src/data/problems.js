@@ -6,14 +6,18 @@
 // Block types inside `model`: a string is a paragraph; {list: [...]}, {steps: [...]}, {formula: "..."},
 // {table: {head: [...], rows: [[...]]}}.
 
+import { fallProblems } from "./fallPrep";
+
 export const problemSets = [
-  { id: "prep", title: "The seven prep problems", note: "Last Winter every final question was a part or variant of one of these. The parts follow Final A’s sub-questions where it has them." },
+  { id: "fall26", title: "This term’s prep problems", note: "From the Fall 2026 prep sheet: exam questions will be examples, sections or variants of these. Hints only, no model answers. Work each part on paper, then check it against the part’s checklist." },
+  { id: "prep", title: "Last Winter’s prep problems, worked", note: "Winter 2026’s seven prep problems with full model answers. Every question on that final was a part or variant of one of these. The parts follow Final A’s sub-questions." },
   { id: "hw5", title: "HW5: dynamic programming", note: "Graded problems use the nine-part DP format. Model solutions were checked against brute force." },
   { id: "hw4", title: "HW4: divide and conquer, FFT, approximation", note: "Model answers paraphrase the HW4 key." },
   { id: "hw3", title: "HW3: greedy proofs", note: "Model answers paraphrase the HW3 key." },
 ];
 
 export const problems = [
+  ...fallProblems,
   // ───────────────────────────── PREP PROBLEMS ─────────────────────────────
   {
     id: "prep1",

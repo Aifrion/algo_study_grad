@@ -5,13 +5,14 @@ import { procedure, plan, examFacts } from "../data/method";
 import { topics, groups } from "../data/topics";
 
 const shortNames = {
-  prep1: "Path through U",
-  prep2: "First later larger",
-  prep3: "Cut graphs",
-  prep4: "Homerooms / Files",
-  prep5: "Tree rotation",
-  prep6: "Santa Claus",
-  prep7: "Grading",
+  f1: "Path, ≤ k in U",
+  f2: "Successor in window",
+  f3: "Bookmarks",
+  f4: "Bookmarks 2",
+  f5: "Bookmarks 3",
+  f6: "List coloring",
+  f7: "Lunchbox",
+  f8: "Funding",
 };
 
 function todayLabel() {
@@ -20,11 +21,11 @@ function todayLabel() {
 }
 
 export function Cover({ progress, days }) {
-  const prep = problems.filter((p) => p.set === "prep");
+  const prep = problems.filter((p) => p.set === "fall26");
   const statuses = prep.map((p) => ({ p, s: problemStatus(progress, p) }));
   const worked = statuses.filter((x) => x.s.state === "done").length;
   const last = progress.lastProblem && problems.find((p) => p.id === progress.lastProblem);
-  const next = (last && problemStatus(progress, last).state !== "done" && last) || statuses.find((x) => x.s.state !== "done")?.p || prep[0];
+  const next = (last && last.set === "fall26" && problemStatus(progress, last).state !== "done" && last) || statuses.find((x) => x.s.state !== "done")?.p || prep[0];
   const today = todayLabel();
 
   return (
@@ -41,7 +42,7 @@ export function Cover({ progress, days }) {
         </div>
         <div className="score-box">
           <table className="score-grid">
-            <caption>Prep problems worked. Every question on last Winter’s final came from these seven.</caption>
+            <caption>This term’s prep problems worked. The exam’s questions will be examples, parts or variants of these eight.</caption>
             <thead>
               <tr>
                 <th scope="row">Question</th>
@@ -60,7 +61,7 @@ export function Cover({ progress, days }) {
                     </Link>
                   </td>
                 ))}
-                <td className="score-total"><strong>{worked}</strong><span>/ 7</span></td>
+                <td className="score-total"><strong>{worked}</strong><span>/ {prep.length}</span></td>
               </tr>
             </tbody>
           </table>

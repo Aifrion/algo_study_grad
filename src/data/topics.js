@@ -128,7 +128,7 @@ export const topics = [
     runtimes: [["Parallel max, P = N", "O(log log N) rounds"], ["Weighted event scheduling DP", "O(n log n)"]],
     sources: [{ label: "Week 6 Parallel", where: "slides 24–168" }, { label: "HW5 ungraded key", where: "Hamiltonian path, Interleaving" }],
     lab: null,
-    problems: ["hw5-il", "hw4-1"],
+    problems: ["f6", "hw5-il", "hw4-1"],
   },
   {
     id: "dp",
@@ -167,7 +167,7 @@ export const topics = [
     runtimes: [["LCS", "O(nm)"], ["Knapsack", "O(nC)"], ["Files / Homerooms", "O(n²) or O(nℓ + p)"]],
     sources: [{ label: "Week 8 DP", where: "slides 2–42" }, { label: "Week 6 Parallel", where: "slides 129–168" }, { label: "HW5", where: "problems and ungraded key" }],
     lab: "dp",
-    problems: ["prep4", "hw5-1", "hw5-2", "hw5-3", "hw5-4", "hw5-5", "hw5-il"],
+    problems: ["f3", "f6", "prep4", "hw5-1", "hw5-2", "hw5-3", "hw5-4", "hw5-5", "hw5-il"],
   },
   {
     id: "dpsp",
@@ -227,7 +227,7 @@ export const topics = [
     runtimes: [["Ford–Fulkerson", "O(m · F)"], ["Edmonds–Karp", "O(nm²)"], ["Bipartite matching", "O(nm)"]],
     sources: [{ label: "Week 9 Network flow", where: "slides 2–77" }],
     lab: "flow",
-    problems: ["prep6", "prep7"],
+    problems: ["f8", "prep6", "prep7"],
   },
   // ───────────────────────── Before the midterm ─────────────────────────
   {
@@ -260,7 +260,7 @@ export const topics = [
     lab: "reductions",
     legacy: "reductions",
     notes: "reductions",
-    problems: ["prep1", "prep3", "prep2"],
+    problems: ["f1", "f2", "prep1", "prep3", "prep2"],
   },
   {
     id: "dijkstra",
@@ -284,7 +284,7 @@ export const topics = [
     lab: "dijkstra",
     legacy: "dijkstra",
     notes: "dijkstra",
-    problems: ["prep1"],
+    problems: ["f1", "prep1"],
   },
   {
     id: "greedy",
@@ -310,7 +310,7 @@ export const topics = [
     lab: "greedy",
     legacy: "greedy",
     notes: "greedy",
-    problems: ["hw3-1", "hw3-3", "hw3-4"],
+    problems: ["f4", "f5", "hw3-1", "hw3-3", "hw3-4"],
   },
   {
     id: "mst",
@@ -370,7 +370,7 @@ export const topics = [
     sources: [{ label: "Week4approx.pdf", where: "slides 2–45", pdf: "Week4approx.pdf", page: 2 }, { label: "HW4 key", where: "#1 MIS approximation" }],
     lab: null,
     notes: "approximation",
-    problems: ["hw4-1"],
+    problems: ["f7", "hw4-1"],
   },
 ];
 

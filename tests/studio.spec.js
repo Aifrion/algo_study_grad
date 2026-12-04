@@ -7,11 +7,11 @@ function watchErrors(page) {
   return errors;
 }
 
-test("cover shows the seven prep problems and the four-part procedure", async ({ page }) => {
+test("cover shows this term's eight prep problems and the four-part procedure", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Final examination" })).toBeVisible();
-  await expect(page.locator(".score-grid tbody td a")).toHaveCount(7);
+  await expect(page.locator(".score-grid tbody td a")).toHaveCount(8);
   await expect(page.locator(".procedure-strip li")).toHaveCount(4);
   await expect(page.getByRole("link", { name: /Start: question 1/ })).toBeVisible();
   expect(errors).toEqual([]);
@@ -29,24 +29,41 @@ test("guided problem: hint, model answer, grader notes and progress", async ({ p
   for (let i = 0; i < 6; i++) await page.locator(".part").nth(i).getByRole("checkbox").check();
   await page.reload();
   await expect(page.locator(".question-progress")).toContainText("6 of 6 parts marked done");
+  await page.goto("/#practice");
+  await expect(page.locator('.problem-list li:has(a[href="#practice/prep1"])')).toHaveAttribute("data-state", "done");
+  expect(errors).toEqual([]);
+});
+
+test("this term's problems: progressive hints, checklist, no model answers", async ({ page }) => {
+  await page.goto("/#practice/f1");
+  await expect(page.getByRole("button", { name: "Show model answer" })).toHaveCount(0);
+  const approach = page.locator(".part").nth(1);
+  await approach.getByRole("button", { name: /^Hint/ }).click();
+  await expect(approach.locator(".hint")).toHaveCount(1);
+  await approach.getByRole("button", { name: /^Next hint/ }).click();
+  await expect(approach.locator(".hint")).toHaveCount(2);
+  await approach.getByRole("button", { name: "Check my answer" }).click();
+  await expect(approach.locator(".checklist-box li")).toHaveCount(4);
+  const n = await page.locator(".part").count();
+  for (let i = 0; i < n; i++) await page.locator(".part").nth(i).getByRole("checkbox").check();
   await page.goto("/");
   await expect(page.locator(".score-grid td").first()).toHaveAttribute("data-state", "done");
   await expect(page.locator(".score-total strong")).toHaveText("1");
-  expect(errors).toEqual([]);
 });
 
 test("every guided problem and topic page renders", async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto("/#practice");
   const links = await page.locator(".problem-list a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-  expect(links.length).toBeGreaterThanOrEqual(18);
+  expect(links.length).toBeGreaterThanOrEqual(26);
   for (const href of links) {
     await page.goto("/" + href);
     await expect(page.locator(".question-head h1")).toBeVisible();
     const parts = page.locator(".part");
     const n = await parts.count();
-    for (let i = 0; i < n; i++) await parts.nth(i).getByRole("button", { name: "Show model answer" }).click();
-    await expect(page.locator(".model-text")).toHaveCount(n);
+    const fall = href.includes("/f");
+    for (let i = 0; i < n; i++) await parts.nth(i).getByRole("button", { name: fall ? "Check my answer" : "Show model answer" }).click();
+    await expect(page.locator(fall ? ".checklist-box" : ".model-text")).toHaveCount(n);
   }
   await page.goto("/");
   const topics = await page.locator(".rail-group a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));

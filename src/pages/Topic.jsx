@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, Rich, Table, Icon, problemStatus } from "../ui";
+import { Link, Rich, Table, Icon, problemStatus, shortSrc } from "../ui";
 import { topics, topicById } from "../data/topics";
 import { problemById } from "../data/problems";
 import { modules } from "../content";
@@ -78,7 +78,7 @@ export function Topic({ id, progress }) {
               return (
                 <li key={pid} data-state={s.state}>
                   <Link to={"practice/" + pid}>
-                    <span className="problem-src">{p.set === "prep" ? `Prep ${p.number}` : `${p.set.toUpperCase()} ${p.number === "U" ? "ungraded" : "#" + p.number}`}</span>
+                    <span className="problem-src">{shortSrc(p)}</span>
                     <span className="problem-title">{p.title}</span>
                     <span className="problem-state">{s.state === "done" ? "Worked" : s.state === "started" ? `${s.done}/${s.total} parts` : `${s.total} parts`}</span>
                   </Link>

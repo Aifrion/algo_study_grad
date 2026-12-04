@@ -6,10 +6,10 @@ Live site: https://aifrion.github.io/algo_study_grad/
 
 ## What’s inside
 
-- **Cover:** days to the exam, a score grid for the seven prep problems (every question on last Winter’s final came from them), the four-part answer procedure, and a day-by-day plan.
+- **Cover:** days to the exam, a score grid for this term’s eight prep problems (exam questions will be examples, parts or variants of them), the four-part answer procedure, and a day-by-day plan.
 - **How to answer:** the four parts, the citing rules from the exam cover page, templates for each technique (specification, reduction, greedy proofs, approximation, divide and conquer, the nine-part DP write-up, decision → optimization, flow reductions), a recognition table and a trap list.
 - **Topics (13):** divide and conquer, FFT, Select, parallel algorithms and backtracking, dynamic programming, DP for shortest paths and network flow (after the midterm); graph search and reductions, Dijkstra, greedy, MST, amortized analysis and greedy approximation (before). Each has key ideas, how to answer that kind of problem, a worked example, where points are lost, times to cite, a lab where one exists, and links to practice.
-- **Guided problems (18):** the seven prep problems (parts follow Final A’s sub-questions), HW5 graded problems 1–5 plus Interleaving, and selected HW3/HW4 problems. Each part is attempted on paper first; hint and model answer open separately, with the grader’s notes in the margin. Mark a part done when your version would earn the points.
+- **Guided problems (26):** this term’s eight prep problems (hints that open one at a time and a checklist of what a full answer includes, deliberately no model answers), last Winter’s seven prep problems worked in full (parts follow Final A’s sub-questions), HW5 graded problems 1–5 plus Interleaving, and selected HW3/HW4 problems. Mark a part done when your version would earn the points.
 - **Technique drills (14):** read a problem, pick the technique, see the signal.
 - **Labs:** Master Theorem, filling the Files DP table, Edmonds–Karp on the Grading network, plus the midterm labs (Dijkstra, bottleneck threshold, interval scheduling, Kruskal, amortized analysis).
 - **Cheat sheet:** runtimes, Master Theorem, templates, flow facts, traps and the blue-book checklist. Prints without the navigation.
