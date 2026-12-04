@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { Link, Rich, Blocks, Icon, problemStatus } from "../ui";
+import { Link, Rich, Blocks, Icon, problemStatus, shortSrc } from "../ui";
 import { problems, problemSets, problemById } from "../data/problems";
 import { topicById } from "../data/topics";
 
-const srcLabel = (p) => (p.set === "prep" ? `Prep problem ${p.number}` : p.number === "U" ? `${p.set.toUpperCase()} ungraded` : `${p.set.toUpperCase()} graded #${p.number}`);
+const srcLabel = (p) => (p.set === "fall26" ? `Fall 2026 prep problem ${p.number}` : p.set === "prep" ? `Winter 2026 prep problem ${p.number}` : p.number === "U" ? `${p.set.toUpperCase()} ungraded` : `${p.set.toUpperCase()} graded #${p.number}`);
 
 export function PracticeIndex({ progress }) {
   return (
     <article className="sheet reading">
       <header className="page-opener">
       <h1>Guided problems</h1>
-      <p className="lede">Each problem is broken into the parts the exam asks for. Write a part on paper, then open the hint if you’re stuck, then the model answer and the grader’s notes. Mark the part done when your version would have earned the points.</p>
+      <p className="lede">Each problem is broken into the parts the exam asks for. Write a part on paper, then open hints one at a time if you’re stuck. This term’s problems have a checklist of what a full answer contains; the worked sets also have model answers with the grader’s notes. Mark a part done when your version would earn the points.</p>
       </header>
       {problemSets.map((set) => {
         const list = problems.filter((p) => p.set === set.id);
@@ -24,7 +24,7 @@ export function PracticeIndex({ progress }) {
                 return (
                   <li key={p.id} data-state={s.state}>
                     <Link to={"practice/" + p.id}>
-                      <span className="problem-src">{p.set === "prep" ? `Prep ${p.number}` : p.number === "U" ? "Ungraded" : "#" + p.number}</span>
+                      <span className="problem-src">{shortSrc(p)}</span>
                       <span className="problem-title">{p.title}</span>
                       <span className="problem-state">{s.state === "done" ? "Worked" : s.state === "started" ? `${s.done}/${s.total} parts` : `${s.total} parts`}</span>
                     </Link>
@@ -75,7 +75,8 @@ export function ProblemPage({ id, progress, setProgress }) {
         {p.statement.map((x) => <p key={x}><Rich text={x} /></p>)}
       </section>
 
-      <TechniqueReveal p={p} />
+      {p.technique && <TechniqueReveal p={p} />}
+      {p.set === "fall26" && <p className="no-model-note">No model answers here: these are this term’s exam problems, so the work is yours. Each part lists what a complete answer includes. Office hours are the place to check your write-up.</p>}
 
       <ol className="parts">
         {p.parts.map((part, n) => (
@@ -130,13 +131,14 @@ function TechniqueReveal({ p }) {
 }
 
 function Part({ part, n, done, note, onDone, onNote }) {
-  const [hint, setHint] = useState(false);
+  const hints = part.hints || (part.hint ? [part.hint] : []);
+  const [shown, setShown] = useState(0);
   const [model, setModel] = useState(false);
+  const [check, setCheck] = useState(false);
   const [pad, setPad] = useState(!!note);
-  const hid = `h-${part.key}`;
   return (
     <li className="part" data-done={done || undefined}>
-      <h2 className="part-title" id={hid}><span className="part-n">Part {n}</span> {part.title}</h2>
+      <h2 className="part-title"><span className="part-n">Part {n}</span> {part.title}</h2>
       <p className="part-ask"><Rich text={part.ask} /></p>
 
       {pad ? (
@@ -147,10 +149,17 @@ function Part({ part, n, done, note, onDone, onNote }) {
       ) : null}
 
       <div className="part-actions">
-        {part.hint && (
-          <button className="button button-quiet" aria-expanded={hint} onClick={() => setHint(!hint)}>{hint ? "Hide hint" : "Hint"}</button>
+        {hints.length > 0 && shown < hints.length && (
+          <button className="button button-quiet" onClick={() => setShown(shown + 1)}>
+            {shown === 0 ? "Hint" : "Next hint"}{hints.length > 1 ? ` (${shown + 1} of ${hints.length})` : ""}
+          </button>
         )}
-        <button className="button" aria-expanded={model} onClick={() => setModel(!model)}>{model ? "Hide model answer" : "Show model answer"}</button>
+        {part.model && (
+          <button className="button" aria-expanded={model} onClick={() => setModel(!model)}>{model ? "Hide model answer" : "Show model answer"}</button>
+        )}
+        {part.checklist && (
+          <button className="button" aria-expanded={check} onClick={() => setCheck(!check)}>{check ? "Hide checklist" : "Check my answer"}</button>
+        )}
         {!pad && <button className="button button-quiet" onClick={() => setPad(true)}><Icon name="pen" size={16} /> Notes</button>}
         <label className="done-toggle">
           <input type="checkbox" checked={done} onChange={(e) => onDone(e.target.checked)} />
@@ -158,7 +167,15 @@ function Part({ part, n, done, note, onDone, onNote }) {
         </label>
       </div>
 
-      {hint && <p className="hint" role="status"><span>Hint</span> <Rich text={part.hint} /></p>}
+      {hints.slice(0, shown).map((h, i) => (
+        <p className="hint" role="status" key={i}><span>Hint{hints.length > 1 ? ` ${i + 1}` : ""}</span> <Rich text={h} /></p>
+      ))}
+      {check && (
+        <div className="checklist-box">
+          <p className="checklist-title">A complete answer includes</p>
+          <ul className="checklist">{part.checklist.map((c) => <li key={c}><Rich text={c} /></li>)}</ul>
+        </div>
+      )}
       {model && (
         <div className="model">
           <div className="model-text">

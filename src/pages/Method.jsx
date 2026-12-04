@@ -54,9 +54,9 @@ export function Method() {
 
       <section id="m-recognize">
         <h2>Which technique?</h2>
-        <p>Read the problem for these signals. The last column is the prep problem that uses it.</p>
+        <p>Read the problem for these signals. The last column is the problem from last Winter’s prep sheet (W1–W7) that uses it.</p>
         <Table
-          head={["If the problem says…", "Try", "Course example", "Prep"]}
+          head={["If the problem says…", "Try", "Course example", "Winter prep"]}
           rows={recognition.map((r) => [r.says, r.tryThis, r.example, r.prep || "—"])}
           caption="Recognition table"
         />

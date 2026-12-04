@@ -23,7 +23,7 @@ export const drills = [
     answer: "dp",
     signal: "Contiguous groups with size limits and a score per group: case on the size of the last group (prefix DP). This is prep problem 4.",
     whyNot: { greedy: "Filling each room to the maximum can force a bad split later; no exchange argument survives.", flow: "Flow handles divisible assignments, not contiguity.", dc: "Splitting in the middle may cut a group in half." },
-    source: "Prep problem 4",
+    source: "Winter prep problem 4",
   },
   {
     id: "d2",
@@ -32,7 +32,7 @@ export const drills = [
     answer: "decision",
     signal: "“Maximize the minimum” over a one-to-one assignment: threshold H, check for a perfect matching on edges ≥ H, binary search H. Prep problem 6 in disguise.",
     whyNot: { greedy: "Giving each nurse their best remaining shift can strand a later nurse.", dp: "There is no small set of sub-problems for arbitrary assignments.", select: "The median doesn’t help unless you also have a decision test." },
-    source: "Prep problem 6",
+    source: "Winter prep problem 6",
   },
   {
     id: "d3",
@@ -41,7 +41,7 @@ export const drills = [
     answer: "path",
     signal: "A path must satisfy a running condition: make vertices (v, stage) with 0-weight stage changes and run Dijkstra on the layered graph.",
     whyNot: { dp: "You could, but it is exactly shortest paths on a product graph; cite Dijkstra.", flow: "Nothing is being routed with capacities.", greedy: "Nearest U-vertex first can be far from W." },
-    source: "Prep problem 1 variant",
+    source: "Winter prep problem 1 variant",
   },
   {
     id: "d4",
@@ -50,7 +50,7 @@ export const drills = [
     answer: "sweep",
     signal: "“For each i, the first later element that beats it”: sweep from the right keeping only undominated positions, binary search the monotone list.",
     whyNot: { dc: "A D&C split can work but is more complex; the sweep is already O(n log n).", dp: "Answers don’t combine from smaller answers.", select: "Ranks don’t tell you positions." },
-    source: "Prep problem 2",
+    source: "Winter prep problem 2",
   },
   {
     id: "d5",
@@ -59,7 +59,7 @@ export const drills = [
     answer: "bfs2",
     signal: "Must-differ (E′) and must-match constraints on two sides: BFS labeling with parity, O(V + E).",
     whyNot: { flow: "Min cut finds a cheapest cut, not a prescribed one.", dp: "No order to recurse on.", greedy: "Labels are forced, not chosen." },
-    source: "Prep problem 3",
+    source: "Winter prep problem 3",
   },
   {
     id: "d6",
@@ -68,7 +68,7 @@ export const drills = [
     answer: "dc",
     signal: "Complete tree with an independent choice per node: solve each (subtree, half-block) pair recursively, T(n) = 4T(n/2) + O(1).",
     whyNot: { greedy: "Matching the top level greedily ignores deeper swaps.", dp: "It is a recursion with no repeated sub-problems, so plain D&C suffices.", path: "No path structure." },
-    source: "Prep problem 5",
+    source: "Winter prep problem 5",
   },
   {
     id: "d7",
@@ -77,7 +77,7 @@ export const drills = [
     answer: "flow",
     signal: "Divisible assignment with capacities on both sides: s → IA → problem → t, feasible iff max flow = total demand.",
     whyNot: { dp: "No order or small state.", greedy: "Filling the busiest problem first can waste a flexible IA.", decision: "It is already a decision problem; flow decides it directly." },
-    source: "Prep problem 7",
+    source: "Winter prep problem 7",
   },
   {
     id: "d8",

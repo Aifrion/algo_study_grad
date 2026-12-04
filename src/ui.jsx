@@ -115,3 +115,10 @@ export function Icon({ name, size = 18 }) {
     </svg>
   );
 }
+
+// Short source label for a problem, e.g. "Prep 3", "Winter 3", "HW5 #2".
+export function shortSrc(p) {
+  if (p.set === "fall26") return `Prep ${p.number}`;
+  if (p.set === "prep") return `Winter ${p.number}`;
+  return p.number === "U" ? `${p.set.toUpperCase()} ungraded` : `${p.set.toUpperCase()} #${p.number}`;
+}

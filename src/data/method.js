@@ -5,9 +5,9 @@ export const examFacts = {
   date: "2026-12-08",
   label: "Tuesday, December 8",
   lines: [
-    "Last Winter every final question was a part or a variant of one of the seven prep problems.",
-    "Notes were allowed in a handwritten blue book, and the exam ran 3 hours.",
-    "This term’s format hasn’t been confirmed, so prepare for the same.",
+    "This term’s prep sheet: every exam problem will be related to its problems (examples, sections or variants), and you may be asked to illustrate on examples.",
+    "You may bring a handwritten blue book and the homework answer keys.",
+    "Last Winter’s exam ran 3 hours; this term’s length isn’t on the sheet.",
   ],
   citing: [
     "You may cite any algorithm or data structure from Kleinberg–Tardos, lecture or homework solutions without proof, but check its preconditions on the instance you built (non-negative weights before Dijkstra).",
@@ -152,16 +152,16 @@ export const templates = [
 ];
 
 export const recognition = [
-  { says: "A path must satisfy a running condition (visit a set, avoid repeated labels, parity)", tryThis: "Layered (product) graph: vertex = (original vertex, state)", example: "HW2 Path without repeats; flight event graph", prep: "1" },
-  { says: "Shortest path, non-negative weights", tryThis: "Dijkstra: O((V+E) log V) heap or O(V²) array", example: "Weeks 1–2 Dijkstra", prep: "1" },
+  { says: "A path must satisfy a running condition (visit a set, avoid repeated labels, parity)", tryThis: "Layered (product) graph: vertex = (original vertex, state)", example: "HW2 Path without repeats; flight event graph", prep: "W1" },
+  { says: "Shortest path, non-negative weights", tryThis: "Dijkstra: O((V+E) log V) heap or O(V²) array", example: "Weeks 1–2 Dijkstra", prep: "W1" },
   { says: "Negative weights, arbitrage, all pairs", tryThis: "Bellman–Ford, min-plus, Floyd–Warshall", example: "Week 8 DP for shortest paths", prep: "" },
-  { says: "For each i, the first later element beating A[i]", tryThis: "Right-to-left sweep with a monotone list and binary search", example: "HW2 Using data structures", prep: "2" },
-  { says: "Split vertices into two sides with must-differ / must-match edges", tryThis: "BFS 2-coloring with parity labels", example: "Bipartiteness", prep: "3" },
-  { says: "Cut a sequence into contiguous groups with size limits and a score per group", tryThis: "Prefix DP on the last group + precomputed interval scores", example: "HW5 Road trip, Trucks; weighted event scheduling", prep: "4" },
-  { says: "Complete tree, independent choice at each node", tryThis: "D&C on (subtree, aligned block) + Master Theorem", example: "Tree rotation; Master Theorem as in HW4 Cook–Toom", prep: "5" },
-  { says: "Maximize the minimum (bottleneck)", tryThis: "Monotone decision version + binary search", example: "Max-bandwidth; HW1 Cooking", prep: "6" },
-  { says: "One-to-one assignment", tryThis: "Bipartite matching via max flow", example: "Week 9 slides 56–59", prep: "6" },
-  { says: "Divisible assignment with capacities on both sides", tryThis: "Max flow s → suppliers → demands → t", example: "Week 9 medical studies, slides 63–69", prep: "7" },
+  { says: "For each i, the first later element beating A[i]", tryThis: "Right-to-left sweep with a monotone list and binary search", example: "HW2 Using data structures", prep: "W2" },
+  { says: "Split vertices into two sides with must-differ / must-match edges", tryThis: "BFS 2-coloring with parity labels", example: "Bipartiteness", prep: "W3" },
+  { says: "Cut a sequence into contiguous groups with size limits and a score per group", tryThis: "Prefix DP on the last group + precomputed interval scores", example: "HW5 Road trip, Trucks; weighted event scheduling", prep: "W4" },
+  { says: "Complete tree, independent choice at each node", tryThis: "D&C on (subtree, aligned block) + Master Theorem", example: "Tree rotation; Master Theorem as in HW4 Cook–Toom", prep: "W5" },
+  { says: "Maximize the minimum (bottleneck)", tryThis: "Monotone decision version + binary search", example: "Max-bandwidth; HW1 Cooking", prep: "W6" },
+  { says: "One-to-one assignment", tryThis: "Bipartite matching via max flow", example: "Week 9 slides 56–59", prep: "W6" },
+  { says: "Divisible assignment with capacities on both sides", tryThis: "Max flow s → suppliers → demands → t", example: "Week 9 medical studies, slides 63–69", prep: "W7" },
   { says: "k-th smallest, median", tryThis: "Select, O(n)", example: "Week 6", prep: "" },
   { says: "Count combinations, convolution", tryThis: "FFT polynomial multiplication", example: "HW4 sums of squares", prep: "" },
   { says: "Exponential search that repeats sub-problems", tryThis: "Backtracking → memoize → DP", example: "HW5 Interleaving; Week 6 weighted event scheduling", prep: "" },
@@ -206,7 +206,8 @@ export const traps = [
 ];
 
 export const blueBook = [
-  "One page per prep problem: spec, the algorithm in ≤ 5 lines, the key correctness sentence, runtime in every parameter, and the Final A example’s answer (5; (3,3,4); yes; 3; 6; 8; feasible, flow 19).",
+  "One page per prep problem on this term’s sheet: spec, the algorithm in ≤ 5 lines, the key correctness sentence, runtime in every parameter, the example worked by hand, and a “what changes if…” list.",
+  "Your homework answer keys (allowed in the exam): tab the ones each prep problem builds on.",
   "The runtime cheat sheet and the Master Theorem’s three cases.",
   "The templates: reduction (3 parts, both directions), DP (9 parts), decision → optimization (4 steps), flow (network + both directions).",
   "Flow facts: max-flow = min-cut; integrality theorem; FF terminates on integer capacities but is pseudo-polynomial.",
@@ -215,11 +216,10 @@ export const blueBook = [
 
 // Day-by-day plan from today to the exam (dates are this term’s).
 export const plan = [
-  { day: "Wed 12/2", focus: "Graph reductions: prep problems 1 and 3; re-read the HW2 key (Quests, Path without repeats).", done: "You can draw the layered graph and the cut 2-coloring for the Final A examples." },
-  { day: "Thu 12/3", focus: "Network flow: the Flow topic; prep problems 6 and 7.", done: "You can say the both-directions proof for Santa and Grading out loud." },
-  { day: "Fri 12/4", focus: "D&C and data structures: D&C, FFT and Select topics; prep problems 2 and 5; the HW4 key.", done: "You can give a, b, d for tree rotation, binary and 3-ary." },
-  { day: "Sat 12/5", focus: "DP: the DP topic; prep problem 4; the HW5 guided problems.", done: "You can write all nine DP parts for one HW5 problem without notes." },
-  { day: "Sun 12/6", focus: "Timed mock: Final A, 3 hours, blue book only. Then grade it against the guided problems.", done: "Every part attempted, weak parts listed." },
-  { day: "Mon 12/7", focus: "Redo weak parts and the technique drills; write the blue book.", done: "Blue book complete." },
+  { day: "Thu 12/3", focus: "Graphs and flow: this term’s prep 1 (path through U at most k times) and prep 8 (funding).", done: "Both write-ups complete, with the example illustrated." },
+  { day: "Fri 12/4", focus: "Data structures and DP: prep 2 (successor in window) and prep 6 (list coloring).", done: "You can run both on the sheet’s examples from your notes." },
+  { day: "Sat 12/5", focus: "Bookmarks 1–3 (prep 3, 4, 5): DP, greedy proof, decision + binary search.", done: "Three write-ups, one technique each, all illustrated on one instance." },
+  { day: "Sun 12/6", focus: "Prep 7 (lunchbox): NP-hardness and the approximation ratio. Then a timed pass over all eight.", done: "Every part attempted; weak parts listed." },
+  { day: "Mon 12/7", focus: "Variants: last Winter’s worked problems and the technique drills. Write the blue book; tab your answer keys.", done: "Blue book complete." },
   { day: "Tue 12/8", focus: "Final exam. Light review of the blue book only.", done: "" },
 ];
