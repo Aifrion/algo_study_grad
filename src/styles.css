@@ -633,3 +633,7 @@ input[type="range"] { width: 100%; display: block; margin-top: 12px; cursor: poi
 @media (max-width: 720px) {
   .score-grid tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.runtime-group caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.runtime-group td:nth-child(2), .runtime-group[data-space] td:nth-child(3) { white-space: nowrap; }
+.runtime-group h3 { margin-top: 28px; }

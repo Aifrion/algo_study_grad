@@ -1,6 +1,6 @@
 import React from "react";
 import { Table, Icon, Rich } from "../ui";
-import { runtimes, traps, blueBook, templates } from "../data/method";
+import { runtimes, traps, blueBook, templates, examRuntimeGroups, logFacts } from "../data/method";
 
 export function CheatSheet() {
   const dp = templates.find((t) => t.id === "dp");
@@ -15,7 +15,21 @@ export function CheatSheet() {
       <p><button className="button button-quiet" onClick={() => window.print()}><Icon name="print" size={16} /> Print this page</button></p>
 
       <section>
-        <h2>Times you can cite</h2>
+        <h2>Runtimes for this term’s prep problems</h2>
+        <p>V and E are the vertices and edges of the graph you actually run on, which may be a graph you built.</p>
+        {examRuntimeGroups.map((g) => (
+          <div key={g.title} className="runtime-group" data-space={g.head.includes("Space") || undefined}>
+            <h3>{g.title}</h3>
+            {g.note && <p>{g.note}</p>}
+            <Table head={g.head} rows={g.rows.map((r) => r.map((c) => c || "—"))} caption={g.title + " runtimes"} />
+          </div>
+        ))}
+        <h3>Log facts</h3>
+        <ul>{logFacts.map((f) => <li key={f}>{f}</li>)}</ul>
+      </section>
+
+      <section>
+        <h2>Every time you can cite</h2>
         <p>V and E are the vertices and edges of the graph you actually run on.</p>
         <Table head={["Algorithm", "Time", "Precondition / note"]} rows={runtimes.map((r) => [r[0], r[1], r[2] || "—"])} caption="Runtime cheat sheet" />
       </section>
