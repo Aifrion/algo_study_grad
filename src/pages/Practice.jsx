@@ -2,16 +2,18 @@ import React, { useEffect, useState } from "react";
 import { Link, Rich, Blocks, Icon, problemStatus, shortSrc } from "../ui";
 import { problems, problemSets, problemById } from "../data/problems";
 import { topicById } from "../data/topics";
+import { NotesBackup } from "./NotesBackup";
 
 const srcLabel = (p) => (p.set === "fall26" ? `Fall 2026 prep problem ${p.number}` : p.set === "prep" ? `Winter 2026 prep problem ${p.number}` : p.number === "U" ? `${p.set.toUpperCase()} ungraded` : `${p.set.toUpperCase()} graded #${p.number}`);
 
-export function PracticeIndex({ progress }) {
+export function PracticeIndex({ progress, setProgress }) {
   return (
     <article className="sheet reading">
       <header className="page-opener">
       <h1>Guided problems</h1>
       <p className="lede">Each problem is broken into the parts the exam asks for. Write a part on paper, then open hints one at a time if you’re stuck. This term’s problems have a checklist of what a full answer contains; the worked sets also have model answers with the grader’s notes. Mark a part done when your version would earn the points.</p>
       </header>
+      <NotesBackup progress={progress} setProgress={setProgress} />
       {problemSets.map((set) => {
         const list = problems.filter((p) => p.set === set.id);
         return (

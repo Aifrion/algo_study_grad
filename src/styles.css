@@ -637,3 +637,9 @@ input[type="range"] { width: 100%; display: block; margin-top: 12px; cursor: poi
 .runtime-group caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .runtime-group td:nth-child(2), .runtime-group[data-space] td:nth-child(3) { white-space: nowrap; }
 .runtime-group h3 { margin-top: 28px; }
+
+.backup { max-width: calc(var(--measure) + 40px); border: 1.5px solid var(--navy); border-radius: 2px; padding: 4px 22px 4px; margin: 8px 0 10px; }
+.backup h2 { margin-top: 18px; font-size: 22px; }
+.backup p { font-size: 16.5px; }
+.backup .status-line:empty { display: none; }
+.backup .button-row { margin-bottom: 18px; }
