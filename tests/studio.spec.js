@@ -133,3 +133,24 @@ test("lecture PDFs are served", async ({ request }) => {
     expect(r.status()).toBe(200);
   }
 });
+
+test("notes export and backup restore", async ({ page }) => {
+  await page.goto("/#practice/f1");
+  const part = page.locator(".part").first();
+  await part.getByRole("button", { name: "Notes" }).click();
+  await part.locator("textarea").fill("Count every visit to U.");
+  await page.goto("/#practice");
+  await expect(page.locator(".backup")).toContainText("1 note");
+  const [md] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Export notes/ }).click()]);
+  const text = await (await import("node:fs")).promises.readFile(await md.path(), "utf8");
+  expect(text).toContain("Prep 1: Path that visits U at most k times");
+  expect(text).toContain("Count every visit to U.");
+  const [bk] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download backup" }).click()]);
+  const backupPath = await bk.path();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.locator(".backup")).toContainText("0 notes");
+  await page.locator('input[type="file"]').setInputFiles(backupPath);
+  await expect(page.locator(".backup .status-line")).toContainText("Restored the backup");
+  await expect(page.locator(".backup")).toContainText("1 note");
+});

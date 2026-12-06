@@ -107,6 +107,7 @@ const paths = {
   external: "M14 5h5v5M19 5l-8 8M18 14v5H5V6h5",
   pen: "M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3",
   print: "M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z",
+  download: "M12 4v11M7 10l5 5 5-5M5 20h14",
 };
 export function Icon({ name, size = 18 }) {
   return (

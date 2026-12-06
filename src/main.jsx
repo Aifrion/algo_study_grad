@@ -63,7 +63,7 @@ function App() {
   else if (head === "method") page = <Method />;
   else if (head === "topic") page = <Topic id={rest[0]} progress={progress} />;
   else if (head === "practice" && rest[0]) page = <ProblemPage id={rest[0]} progress={progress} setProgress={setProgress} />;
-  else if (head === "practice") page = <PracticeIndex progress={progress} />;
+  else if (head === "practice") page = <PracticeIndex progress={progress} setProgress={setProgress} />;
   else if (head === "drills") page = <Drills progress={progress} setProgress={setProgress} />;
   else if (head === "labs") page = <LabsPage id={rest[0]} />;
   else if (head === "cheatsheet") page = <CheatSheet />;
@@ -122,7 +122,7 @@ function App() {
         <div key={route} className="page-inner">{page}</div>
         <footer className="page-foot">
           <span>Algorithm Studio · CSE 202 · Fall 2026</span>
-          <span>Progress is saved in this browser only.</span>
+          <span>Progress is saved in this browser only. <Link to="practice">Export your notes</Link></span>
         </footer>
       </main>
     </div>
