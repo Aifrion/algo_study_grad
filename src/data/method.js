@@ -224,3 +224,60 @@ export const plan = [
   { day: "Mon 12/7", focus: "Buy a blue book. Copy your notes in by hand, one page per prep problem (see the checklist on the cheat sheet). Redo weak parts; tab the homework answer keys.", done: "All eight problems in the blue book." },
   { day: "Tue 12/8", focus: "Before the exam: add the runtime table, Master Theorem, templates and traps to the blue book, then read it through once. Exam.", done: "" },
 ];
+
+// Grouped runtimes for this term's prep problems (shown first on the cheat sheet).
+export const examRuntimeGroups = [
+  {
+    title: "Graphs",
+    head: ["Algorithm", "Time", "Space", "Precondition / note"],
+    rows: [
+      ["BFS, DFS, connected components, 2-coloring", "O(V + E)", "O(V + E)", "BFS gives shortest paths only if every edge has weight 1"],
+      ["Dijkstra, binary heap", "O((V + E) log V)", "O(V + E)", "all weights ≥ 0"],
+      ["Dijkstra, array", "O(V²)", "O(V + E)", "better for dense graphs"],
+      ["Bellman–Ford", "O(VE)", "O(V)", "negative weights OK; detects negative cycles"],
+      ["Shortest path in a DAG", "O(V + E)", "O(V + E)", "topological order"],
+      ["Building a graph", "O(V + E) of the built graph", "O(V + E)", "add this to the algorithm’s time"],
+    ],
+  },
+  {
+    title: "Data structures",
+    head: ["Operation", "Time"],
+    rows: [
+      ["Sort n items", "O(n log n)"],
+      ["Binary search in a sorted array", "O(log n)"],
+      ["Heap: insert, delete-min, decrease-key", "O(log n)"],
+      ["Build a heap", "O(n)"],
+      ["Balanced BST of size s: insert, delete, find, successor (smallest key > x)", "O(log s)"],
+      ["Hash table: insert, lookup", "O(1) expected"],
+    ],
+  },
+  {
+    title: "Flow and matching",
+    note: "Kleinberg–Tardos chapter 7; the prep sheet points you to its summary.",
+    head: ["Algorithm", "Time", "Note"],
+    rows: [
+      ["Ford–Fulkerson", "O(E · F), F = max flow value", "integer capacities; pseudo-polynomial"],
+      ["Edmonds–Karp (BFS augmenting paths)", "O(VE²)", "doesn’t depend on capacities; works with real capacities"],
+      ["Capacity scaling", "O(E² log C), C = max capacity", "integer capacities"],
+      ["Preflow–push", "O(V³)", ""],
+      ["Bipartite matching via flow", "O(VE)", "flow value ≤ V"],
+    ],
+  },
+  {
+    title: "DP and search",
+    head: ["Pattern", "Time"],
+    rows: [
+      ["Any DP", "(# cells) × (work per cell) + preprocessing"],
+      ["Decision version + binary search over a range [0, R]", "O(log R) × (cost of one decision)"],
+      ["Binary search over N sorted candidate values", "O(N log N) to sort + O(log N) decisions"],
+      ["Greedy with a sort", "O(n log n) + the scan"],
+    ],
+  },
+];
+
+export const logFacts = [
+  "log(ab) = log a + log b",
+  "If k ≤ V, then log(kV) ≤ log(V²) = 2 log V, which is O(log V).",
+  "log(n²) = 2 log n = O(log n)",
+  "State the runtime in every size parameter: O(k(V + E) log V) earns more credit than a simplified bound.",
+];
